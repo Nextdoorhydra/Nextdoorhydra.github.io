@@ -1,0 +1,11 @@
+# UI strings by locale. Layouts read site.data.strings[site.locale].
+# Never hardcode Korean in layouts/includes. en-US is added later.
+ko-KR:
+  resume_pdf: "이력서 PDF"
+  portfolio_pdf: "포트폴리오 PDF"
+  key_projects: "핵심 이력"
+  artworks: "아트워크"
+  skills: "기술"
+  role: "역할"
+  period: "기간"
+  private_repo: "비공개 저장소"

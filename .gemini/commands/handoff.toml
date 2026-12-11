@@ -1,0 +1,5 @@
+description = "Save this session's context to the portfolio handoff repo"
+prompt = """
+Follow C:/NDH/Portfolio/handoff/PROCEDURE-save-context.md exactly. Your account ID is `gemini`.
+Relay the result lines of checkpoint.ps1 and save-context.ps1 to the user verbatim.
+"""

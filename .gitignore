@@ -1,0 +1,24 @@
+# private handoff repo (separate) and task worktrees
+handoff/
+.worktrees/
+
+# build output / deps
+_site/
+.jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+node_modules/
+vendor/
+.bundle/
+test-results/
+playwright-report/
+
+# local agent settings
+.claude/settings.local.json
+
+# art originals never committed
+*.blend
+*.blend1
+*.dds
+*.tga
+*.psd

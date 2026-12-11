@@ -1,0 +1,12 @@
+{
+  "name": "nextdoorhydra-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "pdf": "node tools/ci/build-pdf.mjs _site"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0",
+    "qrcode": "1.5.4"
+  }
+}

@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  claim-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: One open [claim] PR per lane
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          NUM: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          lane=$(printf '%s' "$TITLE" | sed -nE 's/^\[claim\] ([a-z0-9-]+):.*/\1/p')
+          if [ -z "$lane" ]; then echo "not a claim PR"; exit 0; fi
+          others=$(gh pr list -R "$REPO" --state open --limit 200 --json number,title \
+            --jq ".[] | select(.number != $NUM) | select(.title | startswith(\"[claim] $lane:\")) | .number")
+          if [ -n "$others" ]; then
+            echo "::error::lane '$lane' is already claimed by PR(s): $others"
+            exit 1
+          fi
+          echo "lane '$lane' claim OK"
+
+  build:
+    uses: ./.github/workflows/build.yml
+    secrets:
+      FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}

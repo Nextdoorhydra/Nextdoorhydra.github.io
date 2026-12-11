@@ -1,0 +1,5 @@
+#!/bin/sh
+# Blocks forbidden terms in every outgoing commit. Never bypass with --no-verify.
+top=$(git rev-parse --show-toplevel) || exit 1
+if command -v pwsh >/dev/null 2>&1; then PS=pwsh; else PS=powershell; fi
+exec "$PS" -NoProfile -ExecutionPolicy Bypass -File "$top/tools/check-forbidden.ps1" -PrePush

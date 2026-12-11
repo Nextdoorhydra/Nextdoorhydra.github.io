@@ -1,0 +1,79 @@
+# Site settings. author: is the canonical source for name / links / email.
+title: "NDH Portfolio"
+description: "게임 개발 · 3D 모델링 · 도트 아트 포트폴리오"
+locale: "ko-KR"
+url: "https://nextdoorhydra.github.io"
+baseurl: ""
+repository: "Nextdoorhydra/Nextdoorhydra.github.io"
+
+theme: minimal-mistakes-jekyll
+minimal_mistakes_skin: "default"
+search: false
+words_per_minute: 200
+
+author:
+  name: "NDH"
+  bio: ""
+  # email: confirmed in P1 follow-up (see handoff status/infra.md)
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/Nextdoorhydra"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+  artworks:
+    output: true
+    permalink: /artworks/:name/
+
+defaults:
+  - scope: { path: "" }
+    values:
+      layout: single
+      author_profile: false
+      read_time: false
+      comments: false
+      share: false
+      related: false
+      show_date: false
+  - scope: { path: "", type: projects }
+    values:
+      layout: single
+  - scope: { path: "", type: artworks }
+    values:
+      layout: single
+
+# Must stay in sync with the CI exclude check (.github/workflows/build.yml)
+exclude:
+  - handoff/
+  - tools/
+  - .githooks/
+  - .worktrees/
+  - .claude/
+  - .gemini/
+  - CLAUDE.md
+  - AGENTS.md
+  - GEMINI.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - package.json
+  - package-lock.json
+  - node_modules/
+  - vendor/
+  - .jekyll-cache/
+  - .sass-cache/
+  - "*.ps1"
+  - "*.py"
+  - "*.mjs"
