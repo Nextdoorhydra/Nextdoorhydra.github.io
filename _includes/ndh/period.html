@@ -1,0 +1,6 @@
+{%- assign s = site.data.strings[site.locale] -%}
+{%- if include.p.period_start -%}
+{{ include.p.period_start | replace: "-", "." }} – {% if include.p.period_end == "present" %}{{ s.present }}{% else %}{{ include.p.period_end | replace: "-", "." }}{% endif %}
+{%- else -%}
+—
+{%- endif -%}

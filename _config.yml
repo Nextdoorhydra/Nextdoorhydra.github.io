@@ -1,6 +1,6 @@
 # Site settings. author: is the canonical source for name / links / email.
-title: "NDH Portfolio"
-description: "게임 개발 · 3D 모델링 · 도트 아트 포트폴리오"
+title: "NDH"
+description: "게임 클라이언트 개발 · 3D 모델링 · 도트 아트 포트폴리오"
 locale: "ko-KR"
 url: "https://nextdoorhydra.github.io"
 baseurl: ""
@@ -13,8 +13,9 @@ words_per_minute: 200
 
 author:
   name: "NDH"
-  bio: ""
-  # email: confirmed in P1 follow-up (see handoff status/infra.md)
+  bio: "Unity · Unreal 게임 클라이언트 개발과 3D 모델링, 도트 아트를 함께 하는 개발자"
+  email: "ndhphysics@gmail.com"
+  github: "Nextdoorhydra"
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
@@ -49,10 +50,10 @@ defaults:
       show_date: false
   - scope: { path: "", type: projects }
     values:
-      layout: single
+      layout: project
   - scope: { path: "", type: artworks }
     values:
-      layout: single
+      layout: artwork
 
 # Must stay in sync with the CI exclude check (.github/workflows/build.yml)
 exclude:
@@ -77,3 +78,4 @@ exclude:
   - "*.ps1"
   - "*.py"
   - "*.mjs"
+  - fold-shots/

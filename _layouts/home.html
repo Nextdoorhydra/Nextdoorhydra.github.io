@@ -1,0 +1,62 @@
+---
+layout: default
+---
+{%- assign s = site.data.strings[site.locale] -%}
+{%- assign projects = site.projects | where_exp: "p", "p.visibility == 'public' or p.visibility == 'redacted'" | sort: "order" -%}
+{%- assign featured = projects | where: "featured", true -%}
+{%- assign artworks = site.artworks | where_exp: "a", "a.visibility == 'public' or a.visibility == 'redacted'" | sort: "order" -%}
+
+<div class="ndh-page ndh-home">
+  <section class="ndh-hero">
+    <div class="ndh-hero__text">
+      <h1 class="ndh-name">{{ site.author.name }}</h1>
+      <p class="ndh-tagline">{{ site.author.bio }}</p>
+      <ul class="ndh-contact">
+        {%- if site.author.email %}
+        <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+        {%- endif %}
+        <li><a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a></li>
+      </ul>
+    </div>
+    <div class="ndh-actions">
+      <a class="ndh-btn ndh-btn--primary" data-pdf="resume" href="{{ '/assets/pdf/resume.pdf' | relative_url }}">{{ s.resume_pdf }}</a>
+      <a class="ndh-btn" data-pdf="portfolio" href="{{ '/assets/pdf/portfolio.pdf' | relative_url }}">{{ s.portfolio_pdf }}</a>
+    </div>
+  </section>
+
+  <section class="ndh-section" aria-labelledby="key-projects">
+    <h2 id="key-projects" class="ndh-h2">{{ s.key_projects }}</h2>
+    <ol class="ndh-rows">
+      {%- for p in featured -%}
+        {% include ndh/project-row.html p=p %}
+      {%- endfor -%}
+    </ol>
+    {%- if projects.size > featured.size %}
+    <p class="ndh-more"><a href="{{ '/projects/' | relative_url }}">{{ s.all_projects }} →</a></p>
+    {%- endif %}
+  </section>
+
+  <section class="ndh-section" aria-labelledby="skills">
+    <h2 id="skills" class="ndh-h2">{{ s.skills }}</h2>
+    <dl class="ndh-skills">
+      {%- for g in site.data.skills %}
+      <dt>{{ g.group }}</dt>
+      <dd>{% for i in g.items %}<span class="ndh-chip">{{ i }}</span>{% endfor %}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  {%- if artworks.size > 0 %}
+  <section class="ndh-section" aria-labelledby="artworks">
+    <h2 id="artworks" class="ndh-h2">{{ s.artworks }}</h2>
+    <div class="ndh-grid">
+      {%- for a in artworks limit: 6 %}
+      <a class="ndh-grid__item" href="{{ a.url | relative_url }}">
+        <img src="{{ a.images[0].path | relative_url }}" alt="{{ a.images[0].alt | default: a.title }}" loading="lazy">
+        <span>{{ a.title }}</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</div>

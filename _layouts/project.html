@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{%- assign s = site.data.strings[site.locale] -%}
+{%- assign p = page -%}
+<article class="ndh-page ndh-project">
+  <p class="ndh-back"><a href="{{ '/projects/' | relative_url }}">{{ s.back_to_projects }}</a></p>
+  <header class="ndh-project__head">
+    <h1 class="ndh-project__title">{{ p.title }}</h1>
+    <p class="ndh-project__summary">{{ p.summary }}</p>
+  </header>
+
+  <dl class="ndh-facts">
+    <div><dt>{{ s.period }}</dt><dd>{% include ndh/period.html p=p %}</dd></div>
+    <div><dt>{{ s.role }}</dt><dd>{% for r in p.role %}<span class="ndh-badge">{{ r }}</span>{% endfor %}</dd></div>
+    {%- if p.org or p.team_size %}
+    <div><dt>{{ s.team }}</dt><dd>{{ p.org }}{% if p.team_size %}{% if p.org %} · {% endif %}{{ p.team_size }}{{ s.people_suffix }}{% endif %}</dd></div>
+    {%- endif %}
+    {%- if p.contribution %}
+    <div><dt>{{ s.contribution }}</dt><dd>{{ p.contribution }}</dd></div>
+    {%- endif %}
+    <div><dt>{{ s.tools }}</dt><dd>{{ p.tools | join: " · " }}</dd></div>
+    <div><dt>{{ s.repository }}</dt><dd>
+      {%- if p.repo -%}<a href="{{ p.repo }}">{{ p.repo | remove: "https://" }}</a>{%- else -%}{{ s.private_repo }}{%- endif -%}
+    </dd></div>
+  </dl>
+
+  {%- if p.cover %}
+  <img class="ndh-project__cover" src="{{ p.cover | relative_url }}" alt="{{ p.title }}">
+  {%- endif %}
+
+  <div class="ndh-prose">
+    {{ content }}
+  </div>
+</article>

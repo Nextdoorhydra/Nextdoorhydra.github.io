@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="ndh-page ndh-artwork">
+  <h1 class="ndh-project__title">{{ page.title }}</h1>
+  <p class="ndh-muted">{{ page.date | date: "%Y.%m" }} · {{ page.tools | join: " · " }}</p>
+  {%- if page.video %}
+  <video class="ndh-artwork__video" src="{{ page.video | relative_url }}" poster="{{ page.poster | relative_url }}" autoplay muted loop playsinline></video>
+  {%- endif %}
+  <div class="ndh-artwork__images">
+    {%- for img in page.images %}
+    <img src="{{ img.path | relative_url }}" alt="{{ img.alt | default: page.title }}" loading="lazy">
+    {%- endfor %}
+  </div>
+  <div class="ndh-prose">{{ content }}</div>
+</article>

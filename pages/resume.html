@@ -1,0 +1,45 @@
+---
+title: "이력서"
+permalink: /resume/
+layout: print
+---
+{%- assign s = site.data.strings[site.locale] -%}
+<header class="pr-head">
+  <div>
+    <h1>{{ site.author.name }}</h1>
+    <p class="pr-tagline">{{ site.author.bio }}</p>
+    <p class="pr-contact">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
+      <a href="https://github.com/{{ site.author.github }}">github.com/{{ site.author.github }}</a> ·
+      <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a>
+    </p>
+  </div>
+  <div id="qr" class="pr-qr" data-url="{{ site.url }}"></div>
+</header>
+
+<h2>{{ s.key_projects }}</h2>
+<table class="pr-table">
+  <tbody>
+  {%- for slug in site.data.pdf.default.projects %}
+    {%- assign p = site.projects | where: "slug", slug | first %}
+    {%- if p and p.visibility != nil %}
+    <tr>
+      <td class="pr-when">{% include ndh/period.html p=p %}</td>
+      <td>
+        <strong>{{ p.title }}</strong>{% if p.org %} <span class="pr-muted">· {{ p.org }}{% if p.team_size %} {{ p.team_size }}{{ s.people_suffix }}{% endif %}</span>{% endif %}<br>
+        <span class="pr-role">{{ p.role | join: " · " }}</span><br>
+        {{ p.summary }}{% if p.contribution %} <span class="pr-muted">({{ p.contribution }})</span>{% endif %}
+        {%- if p.tools.size > 0 %}<br><span class="pr-muted">{{ p.tools | join: " · " }}</span>{% endif %}
+      </td>
+    </tr>
+    {%- endif %}
+  {%- endfor %}
+  </tbody>
+</table>
+
+<h2>{{ s.skills }}</h2>
+<dl class="pr-skills">
+  {%- for g in site.data.skills %}
+  <dt>{{ g.group }}</dt><dd>{{ g.items | join: " · " }}</dd>
+  {%- endfor %}
+</dl>

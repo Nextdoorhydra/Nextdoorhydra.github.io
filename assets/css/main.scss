@@ -1,0 +1,19 @@
+---
+# Minimal Mistakes entry + NDH customizations (front matter required)
+---
+
+@charset "utf-8";
+
+// Theme variable overrides (must come before the theme import)
+$sans-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+$global-font-family: $sans-serif;
+$header-font-family: $sans-serif;
+$primary-color: #2f5bd3;
+$link-color: #2f5bd3;
+$doc-font-size-medium: 16px;
+$doc-font-size-large: 16px;
+$doc-font-size-x-large: 17px;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
+@import "minimal-mistakes";
+@import "ndh";
