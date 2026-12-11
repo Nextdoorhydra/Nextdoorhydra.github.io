@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 <#
   checkpoint.ps1 - commit + push all work-in-progress of the CURRENT task worktree.
-  ASCII only. Spec: handoff/PLAN.md section 9. Tests: tools/tests/test-checkpoint.ps1
+  ASCII only. Spec: handoff/PLAN.md section 9. Tests: tools/tests/test-tools.ps1
   Run inside C:/NDH/Portfolio/.worktrees/<lane>-<desc>:
     pwsh -NoProfile -File tools/checkpoint.ps1
   Exit: 0 "checkpoint pushed: ..."

@@ -161,7 +161,11 @@ function Invoke-Paths([string[]]$roots) {
       $rel = $_.FullName.Substring($base.Length).TrimStart('\', '/')
       $segs = $rel -split '[\\/]'
       $skip = $false
-      foreach ($s in $segs[0..([Math]::Max(0, $segs.Count - 2))]) { if ($script:SkipDirs -contains $s) { $skip = $true } }
+      # Skip dirs apply only at the top level of the scanned root (e.g. ./handoff, ./vendor),
+      # never to nested folders that happen to share a name (e.g. .claude/skills/handoff).
+      if ($segs.Count -gt 1 -and $script:SkipDirs -contains $segs[0]) { $skip = $true }
+      # .git internals are skipped at any depth.
+      if ($segs.Count -gt 1) { foreach ($s in $segs[0..($segs.Count - 2)]) { if ($s -eq '.git') { $skip = $true } } }
       if (-not $skip) { Test-File ($rel -replace '\\', '/') $_.FullName }
     }
   }

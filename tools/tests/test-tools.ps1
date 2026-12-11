@@ -103,6 +103,20 @@ try {
   $r = Run $F $CF @('-Path', '.', '-Ci')
   Check 'check-forbidden -Ci reports hit' $r 1 'HIT ci.md line 1 term#0'
   Assert 'check-forbidden -Ci does not print term' (-not ($r.Out -match [regex]::Escape($Term))) 'term absent from output'
+  Remove-Item (Join-Path $F 'ci.md')
+  # Nested folder named like a root skip dir must still be scanned (x/handoff/, x/vendor/)
+  New-Item -ItemType Directory (Join-Path $F 'x/handoff'), (Join-Path $F 'x/vendor') -Force | Out-Null
+  Set-Content (Join-Path $F 'x/handoff/SKILL.md') "x $Term" -NoNewline
+  Check 'nested x/handoff/ is scanned' (Run $F $CF @('-Path', '.', '-Ci')) 1 'HIT x/handoff/SKILL.md line 1'
+  Remove-Item (Join-Path $F 'x/handoff/SKILL.md')
+  Set-Content (Join-Path $F 'x/vendor/lib.js') "x $Term" -NoNewline
+  Check 'nested x/vendor/ is scanned' (Run $F $CF @('-Path', '.', '-Ci')) 1 'HIT x/vendor/lib.js line 1'
+  Remove-Item (Join-Path $F 'x') -Recurse -Force
+  # Root-level skip dir is still skipped
+  New-Item -ItemType Directory (Join-Path $F 'handoff') -Force | Out-Null
+  Set-Content (Join-Path $F 'handoff/private.md') "x $Term" -NoNewline
+  Check 'root handoff/ is skipped' (Run $F $CF @('-Path', '.', '-Ci')) 0 'clean'
+  Remove-Item (Join-Path $F 'handoff') -Recurse -Force
   # Missing terms file fails closed
   $env:FORBIDDEN_TERMS_FILE = Join-Path $T 'missing.txt'
   Check 'missing terms file fails closed' (Run $F $CF @('-Path', '.')) 1 'terms file not found'
