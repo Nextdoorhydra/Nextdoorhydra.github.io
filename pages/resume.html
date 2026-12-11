@@ -22,7 +22,7 @@ layout: print
   <tbody>
   {%- for slug in site.data.pdf.default.projects %}
     {%- assign p = site.projects | where: "slug", slug | first %}
-    {%- if p and p.visibility != nil %}
+    {%- if p.visibility == "public" or p.visibility == "redacted" %}
     <tr>
       <td class="pr-when">{% include ndh/period.html p=p %}</td>
       <td>

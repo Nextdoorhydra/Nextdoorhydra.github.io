@@ -6,7 +6,7 @@ layout: default
 {%- assign featured = projects | where: "featured", true -%}
 {%- assign artworks = site.artworks | where_exp: "a", "a.visibility == 'public' or a.visibility == 'redacted'" | sort: "order" -%}
 
-<div class="ndh-page ndh-home">
+<div id="main" role="main" class="ndh-page ndh-home">
   <section class="ndh-hero">
     <div class="ndh-hero__text">
       <h1 class="ndh-name">{{ site.author.name }}</h1>

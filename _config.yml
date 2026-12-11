@@ -10,6 +10,8 @@ theme: minimal-mistakes-jekyll
 minimal_mistakes_skin: "default"
 search: false
 words_per_minute: 200
+atom_feed:
+  hide: true
 
 author:
   name: "NDH"

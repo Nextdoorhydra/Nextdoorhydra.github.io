@@ -33,10 +33,11 @@ async function main() {
         const box = await page.locator(sel).first().boundingBox();
         if (!box || box.y + box.height > vp.height) problems.push(`${vp.name}: ${label} not fully in first viewport`);
       }
-      const tops = await page.$$eval('.ndh-rows > .ndh-row', (els) => els.map((e) => e.getBoundingClientRect().top));
-      const visible = tops.filter((t) => t < vp.height).length;
-      console.log(`${vp.name}: ${visible}/${tops.length} project rows start in first viewport`);
-      if (visible < 4) problems.push(`${vp.name}: only ${visible} project rows visible (need 4)`);
+      // Each row (title, summary, role badges, period) must be FULLY inside the first viewport.
+      const bottoms = await page.$$eval('.ndh-rows > .ndh-row', (els) => els.map((e) => e.getBoundingClientRect().bottom));
+      const visible = bottoms.filter((b) => b <= vp.height).length;
+      console.log(`${vp.name}: ${visible}/${bottoms.length} project rows fully in first viewport`);
+      if (visible < 4) problems.push(`${vp.name}: only ${visible} project rows fully visible (need 4)`);
       await page.close();
     }
   } finally {

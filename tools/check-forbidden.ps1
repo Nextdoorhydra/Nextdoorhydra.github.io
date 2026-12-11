@@ -103,7 +103,8 @@ function Test-Pdf([string]$label, [string]$file) {
 
 function Test-File([string]$label, [string]$file) {
   foreach ($k in (Find-TermIndex $label)) { Report $label 'path' $k }
-  if ($file.ToLowerInvariant().EndsWith('.pdf')) { Test-Pdf $label $file; return }
+  # Decide by the logical path ($label): in -Staged mode $file is a temp name without extension.
+  if ($label.ToLowerInvariant().EndsWith('.pdf')) { Test-Pdf $label $file; return }
   $bytes = [IO.File]::ReadAllBytes($file)
   $n = [Math]::Min($bytes.Length, 8000)
   for ($i = 0; $i -lt $n; $i++) { if ($bytes[$i] -eq 0) { return } }  # binary (images etc.): not scannable

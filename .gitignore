@@ -1,6 +1,6 @@
 # private handoff repo (separate) and task worktrees
-handoff/
-.worktrees/
+/handoff/
+/.worktrees/
 
 # build output / deps
 _site/

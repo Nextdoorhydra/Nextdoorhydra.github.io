@@ -18,7 +18,7 @@ layout: print
 
 {%- for slug in site.data.pdf.default.projects %}
 {%- assign p = site.projects | where: "slug", slug | first %}
-{%- if p %}
+{%- if p.visibility == "public" or p.visibility == "redacted" %}
 <article class="pr-project{% unless forloop.first %} page-break{% endunless %}">
   <h2>{{ p.title }}</h2>
   <p class="pr-meta">

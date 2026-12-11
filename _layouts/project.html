@@ -3,7 +3,7 @@ layout: default
 ---
 {%- assign s = site.data.strings[site.locale] -%}
 {%- assign p = page -%}
-<article class="ndh-page ndh-project">
+<article id="main" role="main" class="ndh-page ndh-project">
   <p class="ndh-back"><a href="{{ '/projects/' | relative_url }}">{{ s.back_to_projects }}</a></p>
   <header class="ndh-project__head">
     <h1 class="ndh-project__title">{{ p.title }}</h1>
