@@ -22,6 +22,12 @@ function Run([string]$dir, [string]$script, [string[]]$extra) {
   try { $out = & pwsh -NoProfile -File $script @extra 2>&1; $code = $LASTEXITCODE } finally { Pop-Location }
   return @{ Code = $code; Out = (($out | ForEach-Object { "$_" }) -join "`n") }
 }
+# Runs check-forbidden -PrePush with pre-push style ref lines on stdin, like git does.
+function RunPrePush([string]$dir, [string]$exe, [string]$stdin) {
+  Push-Location $dir
+  try { $out = $stdin | & $exe -NoProfile -ExecutionPolicy Bypass -File $CF -PrePush 2>&1; $code = $LASTEXITCODE } finally { Pop-Location }
+  return @{ Code = $code; Out = (($out | ForEach-Object { "$_" }) -join "`n") }
+}
 function Check([string]$name, $r, [int]$code, [string]$pattern) {
   $ok = ($r.Code -eq $code) -and ($r.Out -match $pattern)
   $script:results += [pscustomobject]@{ Test = $name; Pass = $ok; Exit = $r.Code; Out = (($r.Out -split "`n") | Where-Object { $_.Trim() } | Select-Object -Last 1) }
@@ -117,6 +123,26 @@ try {
   Set-Content (Join-Path $F 'handoff/private.md') "x $Term" -NoNewline
   Check 'root handoff/ is skipped' (Run $F $CF @('-Path', '.', '-Ci')) 0 'clean'
   Remove-Item (Join-Path $F 'handoff') -Recurse -Force
+  # -PrePush (regression: git's -p flag was parsed as a PowerShell parameter)
+  $Z = '0000000000000000000000000000000000000000'
+  $pushed = Head $F
+  Set-Content (Join-Path $F 'pp.md') 'clean line' -NoNewline
+  G $F add pp.md; G $F commit -q -m 'clean change'
+  $s1 = "refs/heads/feat $(Head $F) refs/heads/feat $pushed`n"
+  Check 'pre-push clean range (pwsh)' (RunPrePush $F 'pwsh' $s1) 0 'clean'
+  Check 'pre-push clean range (powershell 5.1)' (RunPrePush $F 'powershell' $s1) 0 'clean'
+  Check 'pre-push new branch, clean' (RunPrePush $F 'pwsh' "refs/heads/feat $(Head $F) refs/heads/feat $Z`n") 0 'clean'
+  Set-Content (Join-Path $F 'pp.md') "added $Term" -NoNewline
+  G $F add pp.md; G $F commit -q -m 'leak in diff'
+  $r = RunPrePush $F 'pwsh' "refs/heads/feat $(Head $F) refs/heads/feat $pushed`n"
+  Check 'pre-push catches term in added line' $r 1 'HIT outgoing-diff'
+  Check 'pre-push catches term in added line (5.1)' (RunPrePush $F 'powershell' "refs/heads/feat $(Head $F) refs/heads/feat $pushed`n") 1 'HIT outgoing-diff'
+  G $F reset -q --hard $pushed
+  Set-Content (Join-Path $F 'pp2.md') 'ok' -NoNewline
+  G $F add pp2.md; G $F commit -q -m "msg $Term"
+  Check 'pre-push catches term in commit message' (RunPrePush $F 'pwsh' "refs/heads/feat $(Head $F) refs/heads/feat $pushed`n") 1 'HIT commit-messages'
+  Check 'pre-push unknown remote sha fails closed' (RunPrePush $F 'pwsh' "refs/heads/feat $(Head $F) refs/heads/feat 1111111111111111111111111111111111111111`n") 1 'git fetch'
+  G $F reset -q --hard $pushed
   # Missing terms file fails closed
   $env:FORBIDDEN_TERMS_FILE = Join-Path $T 'missing.txt'
   Check 'missing terms file fails closed' (Run $F $CF @('-Path', '.')) 1 'terms file not found'

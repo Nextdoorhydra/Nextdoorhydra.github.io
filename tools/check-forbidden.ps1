@@ -32,8 +32,10 @@ $script:SkipDirs = @('.git', 'node_modules', 'vendor', '.jekyll-cache', '.sass-c
 
 function Say([string]$msg) { [Console]::Out.WriteLine($msg) }
 
-function Invoke-Git {
-  param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
+# Takes ONE array argument (call as: Invoke-Git @('log', '-p')). Not an advanced function and
+# no ValueFromRemainingArguments: otherwise PowerShell parses git flags such as -p as its own
+# parameters ("-p is ambiguous: -ProgressAction, -PipelineVariable").
+function Invoke-Git([string[]]$GitArgs) {
   $out = & git @GitArgs 2>$null
   if ($LASTEXITCODE -ne 0) { throw ("git " + ($GitArgs -join ' ') + " failed (exit $LASTEXITCODE)") }
   return $out
@@ -41,7 +43,7 @@ function Invoke-Git {
 
 function Get-DefaultTermsFile {
   if ($env:FORBIDDEN_TERMS_FILE) { return $env:FORBIDDEN_TERMS_FILE }
-  $common = Invoke-Git rev-parse --path-format=absolute --git-common-dir
+  $common = Invoke-Git @('rev-parse', '--path-format=absolute', '--git-common-dir')
   $main = Split-Path -Parent ([string]$common).Trim()
   return (Join-Path $main 'handoff/private/forbidden-terms.txt')
 }
@@ -112,14 +114,14 @@ function Test-File([string]$label, [string]$file) {
 }
 
 function Invoke-Staged {
-  $top = ([string](Invoke-Git rev-parse --show-toplevel)).Trim()
+  $top = ([string](Invoke-Git @('rev-parse', '--show-toplevel'))).Trim()
   Push-Location $top
   try {
     $raw = (& git diff --cached --name-only --diff-filter=ACMR -z) -join ''
     if ($LASTEXITCODE -ne 0) { throw 'git diff --cached failed' }
     $files = $raw -split "`0" | Where-Object { $_ -ne '' }
     foreach ($f in $files) {
-      $line = ([string](Invoke-Git checkout-index --temp -- $f)).Trim()
+      $line = ([string](Invoke-Git @('checkout-index', '--temp', '--', $f))).Trim()
       $tmp = ($line -split "`t")[0]
       try { Test-File $f (Join-Path $top $tmp) }
       finally { Remove-Item -LiteralPath (Join-Path $top $tmp) -Force -ErrorAction SilentlyContinue }
@@ -143,9 +145,9 @@ function Invoke-PrePush {
       if ($LASTEXITCODE -ne 0) { throw "remote commit $remoteSha is not present locally: run 'git fetch' first" }
       $range = @("$remoteSha..$localSha")
     }
-    $msgs = Invoke-Git log '--format=%B' @range
+    $msgs = Invoke-Git (@('log', '--format=%B') + $range)
     Test-Text "commit-messages($localRef)" (($msgs) -join "`n")
-    $diff = Invoke-Git log -p --no-color --no-ext-diff '--format=' @range
+    $diff = Invoke-Git (@('log', '-p', '--no-color', '--no-ext-diff', '--format=') + $range)
     $added = @($diff | Where-Object { $_.StartsWith('+') -and -not $_.StartsWith('+++') })
     Test-Text "outgoing-diff($localRef)" ($added -join "`n")
     # Note: binary blobs (PDF) in history are not scanned here; pre-commit + CI cover them.
