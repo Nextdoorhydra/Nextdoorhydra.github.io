@@ -32,4 +32,9 @@ layout: default
   <div class="ndh-prose">
     {{ content }}
   </div>
+
+  {%- if p.sprite_gallery %}
+  {%- assign sg = site.data[p.sprite_gallery] %}
+  {% include ndh/sprite-gallery.html data=sg license=p.sprite_license %}
+  {%- endif %}
 </article>

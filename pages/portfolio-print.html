@@ -30,6 +30,12 @@ layout: print
   </p>
   {%- if p.cover %}<img class="pr-cover" src="{{ p.cover | relative_url }}" alt="{{ p.title }}">{% endif %}
   <div class="pr-body">{{ p.content }}</div>
+  {%- if p.sprite_gallery %}
+  {%- assign sg = site.data[p.sprite_gallery] %}
+  {%- for g in sg.groups %}{% if g.id == "portrait" %}
+  <div class="pr-strip">{% for it in g.items %}<img src="{{ it.src | relative_url }}" alt="{{ it.name }}">{% endfor %}</div>
+  {%- endif %}{% endfor %}
+  {%- endif %}
 </article>
 {%- endif %}
 {%- endfor %}

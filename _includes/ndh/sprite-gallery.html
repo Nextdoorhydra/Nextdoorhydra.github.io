@@ -1,0 +1,28 @@
+{%- comment -%}
+  Sprite gallery. include.data = site.data.<generated yml> (tools/art/sprite-gifs.ps1),
+  include.license = URL of the upstream license file shipped with the images.
+  Each item's integer zoom "k" comes from the manifest (same for every row of a sheet),
+  shown with pixelated scaling.
+{%- endcomment -%}
+{%- assign s = site.data.strings[site.locale] -%}
+{%- assign d = include.data -%}
+<section class="ndh-sprites" aria-labelledby="ndh-sprites-title">
+  <h2 id="ndh-sprites-title">{{ s.sprites_title }}</h2>
+  <p class="ndh-sprites__credit">{{ s.sprites_credit_before }}
+    <a href="{{ d.source.repo }}">{{ d.source.repo | remove: "https://github.com/" }}</a>
+    (<a href="{{ include.license | relative_url }}">{{ s.sprites_credit_license }}</a>, © 2023 Vahera Studios).
+    {{ s.sprites_note }}</p>
+  {%- for g in d.groups %}
+  <h3 class="ndh-sprites__group">{{ g.label }}</h3>
+  <ul class="ndh-sprites__grid">
+    {%- for it in g.items %}
+    {%- assign k = it.k | default: 1 %}
+    <li class="ndh-sprite">
+      <img src="{{ it.src | relative_url }}" width="{{ it.w | times: k }}" height="{{ it.h | times: k }}"
+           alt="{{ it.name }}{% if it.label != '' %} {{ it.label }}{% endif %}" loading="lazy" decoding="async">
+      <span class="ndh-sprite__cap">{{ it.name }}{% if it.label != '' %} · {{ it.label }}{% endif %}</span>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</section>

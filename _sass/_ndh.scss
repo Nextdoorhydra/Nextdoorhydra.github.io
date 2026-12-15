@@ -182,6 +182,26 @@ body { color: var(--ndh-text); word-break: keep-all; }
 }
 .ndh-artwork__images img, .ndh-artwork__video { width: 100%; border-radius: 10px; margin-bottom: 0.75rem; }
 
+// ---------- sprite gallery (project-yec) ----------
+.ndh-sprites {
+  margin-top: 2rem;
+  h2 { font-size: 1.25rem; margin: 0 0 0.4rem; border: 0; }
+}
+.ndh-sprites__credit { max-width: 720px; font-size: 0.85rem; color: var(--ndh-muted); line-height: 1.6; }
+.ndh-sprites__group { font-size: 1rem; margin: 1.4rem 0 0.6rem; }
+.ndh-sprites__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;
+}
+.ndh-sprite {
+  margin: 0; padding: 0.6rem 0.6rem 0.4rem; border-radius: 10px;
+  background: var(--ndh-bg-soft);
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  max-width: 100%;
+  img { display: block; max-width: 100%; height: auto; image-rendering: pixelated; }
+}
+.ndh-sprite__cap { font-size: 0.75rem; color: var(--ndh-muted); white-space: nowrap; }
+
 // ---------- mobile ----------
 @media (max-width: 600px) {
   .ndh-page { padding-top: 0.75rem; }
