@@ -12,7 +12,7 @@ order: 5
 visibility: public
 summary: "개발 중인 팀 게임 — 오리지널 캐릭터 Ellie·Ark 창작, MULE 키트배시·리토폴로지·리깅, 구매 에셋 가공"
 cover: /assets/images/projects/ter/keyart-wide.jpg
-images_note: "3D 이미지는 Blender 렌더(작업 중 버전)입니다. 재질이 아직 정리되지 않은 모델은 클레이(단색)와 와이어프레임으로 렌더했습니다."
+images_note: "Ark·MULE 이미지는 Blender 렌더(작업 중 버전)입니다. 재질이 아직 정리되지 않은 모델은 클레이(단색)와 와이어프레임으로 렌더했습니다."
 images:
   - src: /assets/images/projects/ter/ellie-keyart.jpg
     alt: "Ellie 키 아트 일러스트"
@@ -57,6 +57,6 @@ images:
 
 ## 내 역할
 
-- **오리지널 캐릭터 Ellie·Ark**: 직접 창작한 캐릭터입니다. 일러스트, 3D 모델링, 텍스처링, 리깅까지 작업했습니다.
+- **오리지널 캐릭터 Ellie·Ark**: 직접 창작한 캐릭터입니다. Ellie 일러스트를 그렸고, 두 캐릭터의 3D 모델링·텍스처링·리깅을 작업했습니다.
 - **MULE (4족 기계 유닛)**: 키트배시로 형태를 잡은 뒤 리토폴로지와 리깅을 해서 게임에 넣었습니다.
 - **그 외 게임 에셋**: 구매한 모델을 제가 직접 가공해서 팀에 넘겼습니다. 이 페이지에는 싣지 않았습니다.
