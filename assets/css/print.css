@@ -60,6 +60,15 @@ h2 {
 .pr-cover { width: 100%; max-height: 90mm; object-fit: cover; border-radius: 4pt; margin-bottom: 8pt; }
 .pr-body h2 { font-size: 11pt; border: 0; margin: 10pt 0 3pt; }
 .pr-body p, .pr-body ul { margin: 0 0 6pt; }
+.pr-body h3 { font-size: 10pt; margin: 8pt 0 2pt; }
+.pr-body figure { margin: 4pt 0 8pt; break-inside: avoid; }
+.pr-body figure img { display: block; max-width: 100%; max-height: 62mm; width: auto; height: auto; object-fit: contain; border-radius: 3pt; }
+.pr-body figure video { display: none; }
+.pr-body figcaption { font-size: 8pt; color: var(--muted); margin-top: 2pt; }
+.pr-body .ndh-figrow { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; align-items: start; }
+.pr-body .ndh-figrow figure { margin: 0; }
+.pr-body .ndh-figure__scroll { overflow: visible; }
+.pr-body .ndh-diagram { display: block; width: 100%; height: auto; max-height: 92mm; }
 
 .pr-strip { display: flex; flex-wrap: wrap; gap: 3mm; align-items: flex-end; margin-top: 6pt; }
 .pr-strip img { height: 18mm; width: auto; image-rendering: pixelated; }

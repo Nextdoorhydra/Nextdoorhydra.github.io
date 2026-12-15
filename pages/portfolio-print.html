@@ -29,7 +29,7 @@ layout: print
     <br>{{ s.repository }}: {% if p.repo %}<a href="{{ p.repo }}">{{ p.repo | remove: "https://" }}</a>{% else %}{{ s.private_repo }}{% endif %}
   </p>
   {%- if p.cover %}<img class="pr-cover" src="{{ p.cover | relative_url }}" alt="{{ p.title }}">{% endif %}
-  <div class="pr-body">{{ p.content }}</div>
+  <div class="pr-body">{{ p.content | replace: ' loading="lazy"', '' }}</div>
   {%- if p.sprite_gallery %}
   {%- assign sg = site.data[p.sprite_gallery] %}
   {%- for g in sg.groups %}{% if g.id == "portrait" %}

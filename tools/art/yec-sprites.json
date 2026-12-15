@@ -43,7 +43,6 @@
       "rows": [ { "row": 0, "label": "대기" }, { "row": 1, "fps": 6.67, "fps_source": "godot", "label": "이동" }, { "row": 2, "label": "공격" } ] },
     { "file": "enemy/toad.png", "display": 2, "group": "enemy", "name": "두꺼비", "hframes": 8, "vframes": 2, "scale": 1,
       "rows": [ { "row": 0, "fps": 10, "fps_source": "godot", "label": "공격" }, { "row": 1, "label": "쓰러짐" } ] },
-    { "file": "enemy/wolf.png", "group": "enemy", "name": "늑대", "hframes": 6, "vframes": 5, "scale": 3 },
 
     { "file": "effect/acid.png", "display": 2, "group": "etc", "name": "산성 투사체", "hframes": 10, "vframes": 1, "scale": 1,
       "rows": [ { "row": 0, "fps": 40, "fps_source": "godot", "label": "명중" } ] },

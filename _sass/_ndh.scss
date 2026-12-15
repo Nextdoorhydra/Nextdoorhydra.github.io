@@ -97,6 +97,11 @@ body { color: var(--ndh-text); word-break: keep-all; }
 
 // ---------- project rows (scan in seconds) ----------
 .ndh-rows { margin: 0; padding: 0; list-style: none; }
+.ndh-year + .ndh-year { margin-top: 0.35rem; }
+.ndh-year__label {
+  margin: 0.2rem 0 0; padding: 0.15rem 0; font-size: 0.78rem; font-weight: 800;
+  letter-spacing: 0.04em; color: var(--ndh-muted); border-bottom: 1px solid var(--ndh-line);
+}
 .ndh-row { margin: 0; border-bottom: 1px solid var(--ndh-line); }
 .ndh-row__link {
   display: grid;
@@ -175,11 +180,33 @@ body { color: var(--ndh-text); word-break: keep-all; }
   dt { font-size: 0.75rem; font-weight: 800; color: var(--ndh-muted); letter-spacing: 0.04em; }
   dd { margin: 0.1rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
 }
-.ndh-project__cover { width: 100%; border-radius: 12px; margin-bottom: 1rem; }
+.ndh-project__cover { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
 .ndh-prose {
   max-width: 720px; font-size: 0.98rem; line-height: 1.7;
-  h2 { font-size: 1.1rem; margin: 1.4rem 0 0.4rem; border: 0; }
+  h2 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; padding-bottom: 0.25rem; border: 0; border-bottom: 1px solid var(--ndh-line); }
+  h3 { font-size: 1rem; margin: 1.3rem 0 0.35rem; }
+  ul { padding-left: 1.2rem; }
+  li { margin-bottom: 0.2rem; }
 }
+
+// ---------- figures & diagrams (project bodies) ----------
+.ndh-figure {
+  margin: 0.8rem 0 1rem;
+  img, video {
+    display: block; width: auto; max-width: 100%; height: auto; max-height: 520px; margin: 0 auto;
+    border-radius: 8px;
+  }
+  figcaption { margin-top: 0.3rem; padding: 0; font-family: inherit; font-size: 0.8rem; line-height: 1.5; color: var(--ndh-muted); text-align: left; }
+}
+.ndh-figrow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem; align-items: start; margin: 0.8rem 0 1rem;
+  .ndh-figure { margin: 0; }
+  .ndh-figure img, .ndh-figure video { max-height: 340px; }
+}
+.ndh-figure__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.ndh-diagram { display: block; width: 100%; height: auto; }
+.ndh-print-only { display: none !important; }
 .ndh-artwork__images img, .ndh-artwork__video { width: 100%; border-radius: 10px; margin-bottom: 0.75rem; }
 
 // ---------- sprite gallery (project-yec) ----------
@@ -225,6 +252,7 @@ body { color: var(--ndh-text); word-break: keep-all; }
 @media (max-width: 600px) {
   .ndh-page { padding-top: 0.75rem; }
   .ndh-gallery__item img { height: auto; max-height: 420px; }
+  .ndh-diagram { min-width: 680px; }
   .ndh-hero { padding-top: 0.25rem; padding-bottom: 0.9rem; }
   .ndh-row__link { grid-template-columns: 40px 1fr; gap: 0.7rem; padding: 0.5rem 0.1rem; }
   .ndh-row__thumb { width: 40px; height: 40px; }

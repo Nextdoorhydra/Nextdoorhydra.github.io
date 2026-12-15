@@ -6,9 +6,6 @@ layout: default
 {%- assign projects = site.projects | where_exp: "p", "p.visibility == 'public' or p.visibility == 'redacted'" | sort: "order" -%}
 <div id="main" role="main" class="ndh-page">
   <h1 class="ndh-project__title">{{ page.title }}</h1>
-  <ol class="ndh-rows">
-    {%- for p in projects -%}
-      {% include ndh/project-row.html p=p %}
-    {%- endfor -%}
-  </ol>
+  {% include ndh/project-years.html projects=projects id="all" %}
+
 </div>
