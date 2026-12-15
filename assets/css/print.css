@@ -40,6 +40,7 @@ h2 {
 
 .pr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; }
 .pr-tagline { margin: 2pt 0 4pt; font-size: 11pt; color: var(--muted); }
+.pr-wip { margin: 0 0 4pt; font-size: 9pt; color: var(--muted); }
 .pr-contact { margin: 0; font-size: 9.5pt; }
 .pr-qr { width: 22mm; height: 22mm; flex: none; }
 .pr-qr svg { width: 100%; height: 100%; }

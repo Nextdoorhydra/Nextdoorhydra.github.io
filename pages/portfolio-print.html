@@ -8,6 +8,7 @@ layout: print
   <div>
     <h1>{{ site.author.name }} — {{ page.title }}</h1>
     <p class="pr-tagline">{{ site.author.bio }}</p>
+    <p class="pr-wip">{{ s.wip_notice }} · {{ s.updated }} {{ site.time | date: "%Y-%m-%d" }}</p>
     <p class="pr-contact">
       <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
       <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a>

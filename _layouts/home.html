@@ -11,6 +11,7 @@ layout: default
     <div class="ndh-hero__text">
       <h1 class="ndh-name">{{ site.author.name }}</h1>
       <p class="ndh-tagline">{{ site.author.bio }}</p>
+      <p class="ndh-wip">{{ s.wip_notice }} · {{ s.updated }} {{ site.time | date: "%Y-%m-%d" }}</p>
       <ul class="ndh-contact">
         {%- if site.author.email %}
         <li><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>

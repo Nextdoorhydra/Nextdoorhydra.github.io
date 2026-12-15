@@ -19,7 +19,7 @@ sprite_license: /assets/images/projects/project-yec/LICENSE.txt
 ## 개요
 
 수원대학교 졸업 프로젝트로, 팀이 Godot Engine으로 만든 횡스크롤 오펜스 게임입니다.
-아군 유닛을 소환해 적 기지를 무너뜨리는 구조이며, 저는 게임에 쓰인 도트 그래픽 대부분을 그렸습니다.
+아군 유닛을 소환해 적 기지를 무너뜨리는 구조입니다.
 
 ## 내 역할
 
