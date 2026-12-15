@@ -26,11 +26,8 @@ layout: default
 
   <section class="ndh-section" aria-labelledby="key-projects">
     <h2 id="key-projects" class="ndh-h2">{{ s.key_projects }}</h2>
-    <ol class="ndh-rows">
-      {%- for p in featured -%}
-        {% include ndh/project-row.html p=p %}
-      {%- endfor -%}
-    </ol>
+    {% include ndh/project-years.html projects=featured id="home" %}
+
     {%- if projects.size > featured.size %}
     <p class="ndh-more"><a href="{{ '/projects/' | relative_url }}">{{ s.all_projects }} →</a></p>
     {%- endif %}

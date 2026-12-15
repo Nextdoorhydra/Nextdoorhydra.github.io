@@ -68,11 +68,6 @@ groups:
       - { src: "/assets/images/projects/project-yec/enemy/spitter-row4.png", name: "스피터", label: "", w: 78, h: 80, frames: 1, fps: 0, fps_source: "none", k: 2 }
       - { src: "/assets/images/projects/project-yec/enemy/toad-row1.gif", name: "두꺼비", label: "공격", w: 153, h: 141, frames: 8, fps: 10, fps_source: "godot", k: 2 }
       - { src: "/assets/images/projects/project-yec/enemy/toad-row2.png", name: "두꺼비", label: "쓰러짐", w: 147, h: 100, frames: 1, fps: 0, fps_source: "none", k: 2 }
-      - { src: "/assets/images/projects/project-yec/enemy/wolf-row1.gif", name: "늑대", label: "", w: 132, h: 69, frames: 6, fps: 10, fps_source: "default", k: 1 }
-      - { src: "/assets/images/projects/project-yec/enemy/wolf-row2.gif", name: "늑대", label: "", w: 129, h: 78, frames: 6, fps: 10, fps_source: "default", k: 1 }
-      - { src: "/assets/images/projects/project-yec/enemy/wolf-row3.gif", name: "늑대", label: "", w: 135, h: 69, frames: 6, fps: 10, fps_source: "default", k: 1 }
-      - { src: "/assets/images/projects/project-yec/enemy/wolf-row4.gif", name: "늑대", label: "", w: 126, h: 69, frames: 6, fps: 10, fps_source: "default", k: 1 }
-      - { src: "/assets/images/projects/project-yec/enemy/wolf-row5.gif", name: "늑대", label: "", w: 129, h: 39, frames: 5, fps: 10, fps_source: "default", k: 1 }
   - id: "etc"
     label: "이펙트 · 오브젝트"
     items:
