@@ -1,0 +1,26 @@
+{%- comment -%}
+  Image gallery for a project page. include.images = page.images, a list of
+  { src, alt, caption, w, h }. Rendered only from _layouts/project.html, so it never
+  reaches the print/PDF layout (which prints p.cover and p.content only).
+  width/height are emitted only when both are given.
+{%- endcomment -%}
+{%- assign s = site.data.strings[site.locale] -%}
+<section class="ndh-gallery" aria-labelledby="ndh-gallery-title">
+  <h2 id="ndh-gallery-title">{{ s.gallery_title }}</h2>
+  {%- if include.note %}
+  <p class="ndh-gallery__note">{{ include.note }}</p>
+  {%- endif %}
+  <ul class="ndh-gallery__grid">
+    {%- for it in include.images %}
+    <li class="ndh-gallery__item">
+      <a href="{{ it.src | relative_url }}">
+        <img src="{{ it.src | relative_url }}"{% if it.w and it.h %} width="{{ it.w }}" height="{{ it.h }}"{% endif %}
+             alt="{{ it.alt | default: it.caption | escape }}" loading="lazy" decoding="async">
+      </a>
+      {%- if it.caption %}
+      <span class="ndh-gallery__cap">{{ it.caption }}</span>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
