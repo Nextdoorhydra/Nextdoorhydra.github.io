@@ -180,7 +180,7 @@ body { color: var(--ndh-text); word-break: keep-all; }
   dt { font-size: 0.75rem; font-weight: 800; color: var(--ndh-muted); letter-spacing: 0.04em; }
   dd { margin: 0.1rem 0 0; font-size: 0.92rem; overflow-wrap: anywhere; }
 }
-.ndh-project__cover { width: 100%; max-height: 380px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; }
+.ndh-project__cover { display: block; width: 100%; max-width: 720px; height: auto; border-radius: 12px; margin-bottom: 1rem; }
 .ndh-prose {
   max-width: 720px; font-size: 0.98rem; line-height: 1.7;
   h2 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; padding-bottom: 0.25rem; border: 0; border-bottom: 1px solid var(--ndh-line); }

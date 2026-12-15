@@ -14,7 +14,7 @@ order: 2
 visibility: public
 summary: "여러 명이 몸 하나(키메라)를 나눠 조종하는 협동 물리 퍼즐 게임. 고어 모듈·키메라 애니메이션·HUD·데이터 파이프라인 담당"
 repo: "https://github.com/Nextdoorhydra/ch4-proto"
-cover: /assets/images/projects/ch4-proto/hud-ingame.jpg
+cover: /assets/images/projects/ch4-proto/coop-puzzle.jpg
 ---
 
 플레이어들이 키메라 한 마리의 머리·팔·다리를 나눠 맡아, 협동 주행과 협동 퍼즐로 도착 지점까지 가는 멀티플레이 물리 퍼즐 게임입니다. 서버는 Steam 리슨 서버입니다.
@@ -24,7 +24,7 @@ cover: /assets/images/projects/ch4-proto/hud-ingame.jpg
 
 ## 핵심 기여
 
-- **Gore 모듈 단독 설계**: 게임 코드는 메시지만 보내고, 혈흔 4종(피격·파괴·벽 혈흔·웅덩이)은 모듈이 처리
+- **Gore 모듈 설계·구현** (모듈 코드 7,380줄 중 7,307줄): 게임 코드는 메시지만 보내고, 혈흔 4종(피격·파괴·벽 혈흔·웅덩이)은 모듈이 처리
 - **물리와 비주얼 분리**: 물리 프록시는 그대로 두고, 보이는 몸·다리·촉수는 로컬 비주얼 레이어가 따라 그림
 - **절차적 다리 애니메이션**: 다리 FSM + 지형 레이캐스트 + Sine IK로 발 미끄러짐 없이 걷기
 - **DataForge 데이터 파이프라인**: 시트·CSV → 규칙 → 미리보기 → DataTable·DataAsset. 에디터 플러그인(DataForge·GoogleSheetLoader) 약 2만 5천 줄을 게임 모듈과 별도로 단독 작성
@@ -221,7 +221,7 @@ cover: /assets/images/projects/ch4-proto/hud-ingame.jpg
 <figcaption>DataForge. 시트를 규칙으로 컴파일해 에셋을 만들고, 미리보기 후 적용합니다.</figcaption>
 </figure>
 
-<figure class="ndh-figure"><img src="{{ '/assets/images/projects/ch4-proto/coop-puzzle.jpg' | relative_url }}" alt="키메라가 협동 퍼즐 구간을 지나가는 인게임 장면" width="628" height="412" loading="lazy"><figcaption>게임 화면: 협동 퍼즐 구간 (팀 공동 작업)</figcaption></figure>
+상단 이미지는 협동 퍼즐 구간의 게임 화면입니다(팀 공동 작업).
 
 ## 기술
 

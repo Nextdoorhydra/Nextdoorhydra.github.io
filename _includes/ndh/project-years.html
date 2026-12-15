@@ -1,13 +1,14 @@
 {%- comment -%}
   Project rows grouped by start year, newest first.
-  include.projects = list of project docs; include.id = unique prefix for heading ids.
+  include.projects = list of project docs; include.id = unique prefix for heading ids; include.level = heading level (default 3).
   Year = first 4 chars of period_start ("—" if missing). Within a year: newest period_start first.
 {%- endcomment -%}
+{%- assign hl = include.level | default: 3 -%}
 {%- assign sorted = include.projects | sort: "period_start" | reverse -%}
 {%- assign groups = sorted | group_by_exp: "p", "p.period_start | slice: 0, 4" -%}
 {%- for g in groups %}
 <section class="ndh-year" aria-labelledby="{{ include.id }}-y{{ g.name | default: 'none' }}">
-  <h3 class="ndh-year__label" id="{{ include.id }}-y{{ g.name | default: 'none' }}">{{ g.name | default: "—" }}</h3>
+  <h{{ hl }} class="ndh-year__label" id="{{ include.id }}-y{{ g.name | default: 'none' }}">{{ g.name | default: "—" }}</h{{ hl }}>
   <ol class="ndh-rows">
     {%- for p in g.items -%}
       {% include ndh/project-row.html p=p %}
