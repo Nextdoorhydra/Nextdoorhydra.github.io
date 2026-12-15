@@ -37,4 +37,8 @@ layout: default
   {%- assign sg = site.data[p.sprite_gallery] %}
   {% include ndh/sprite-gallery.html data=sg license=p.sprite_license %}
   {%- endif %}
+
+  {%- if p.images and p.images.size > 0 %}
+  {% include ndh/image-gallery.html images=p.images note=p.images_note %}
+  {%- endif %}
 </article>

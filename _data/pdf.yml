@@ -1,5 +1,5 @@
 # Default public PDF profile: slugs only (content lives in _projects/_artworks).
 # Per-company profiles live only in handoff/private/pdf-profiles.yml (local).
 default:
-  projects: [isekai-liberation, ch4-proto, netkarma, project-yec]
+  projects: [isekai-liberation, ch4-proto, netkarma, project-yec, ter]
   artworks: []
