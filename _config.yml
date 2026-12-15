@@ -2,6 +2,7 @@
 title: "NDH"
 description: "게임 클라이언트 개발 · 3D 모델링 · 도트 아트 포트폴리오"
 locale: "ko-KR"
+timezone: Asia/Seoul
 url: "https://nextdoorhydra.github.io"
 baseurl: ""
 repository: "Nextdoorhydra/Nextdoorhydra.github.io"

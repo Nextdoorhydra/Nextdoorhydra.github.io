@@ -229,8 +229,6 @@ cover: /assets/images/projects/isekai-liberation/title-illust.jpg
 
 <figure class="ndh-figure"><img src="{{ '/assets/images/projects/isekai-liberation/concept-sketch.jpg' | relative_url }}" alt="영웅과 적 캐릭터 콘셉트를 연필로 그린 스케치" width="1141" height="1400" loading="lazy"><figcaption>캐릭터 콘셉트 스케치</figcaption></figure>
 
-상단 이미지는 직접 그린 타이틀 일러스트입니다.
-
 ## 기술
 
 - Unity, C# (코드의 약 94%), UniTask, DOTween, Addressables

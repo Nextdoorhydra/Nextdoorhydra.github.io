@@ -55,6 +55,15 @@ body { color: var(--ndh-text); word-break: keep-all; }
   font-size: 1.02rem;
   color: var(--ndh-muted);
 }
+.ndh-wip {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.15em 0.7em;
+  border: 1px solid var(--ndh-line);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--ndh-muted);
+}
 .ndh-contact {
   display: flex; flex-wrap: wrap; gap: 0.25rem 1rem;
   margin: 0; padding: 0; list-style: none;
@@ -105,7 +114,7 @@ body { color: var(--ndh-text); word-break: keep-all; }
 .ndh-row { margin: 0; border-bottom: 1px solid var(--ndh-line); }
 .ndh-row__link {
   display: grid;
-  grid-template-columns: 52px 1fr auto;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
   gap: 0.9rem;
   align-items: center;
   padding: 0.6rem 0.25rem;
@@ -254,10 +263,12 @@ body { color: var(--ndh-text); word-break: keep-all; }
   .ndh-gallery__item img { height: auto; max-height: 420px; }
   .ndh-diagram { min-width: 680px; }
   .ndh-hero { padding-top: 0.25rem; padding-bottom: 0.9rem; }
-  .ndh-row__link { grid-template-columns: 40px 1fr; gap: 0.7rem; padding: 0.5rem 0.1rem; }
+  .ndh-row__link { grid-template-columns: 40px minmax(0, 1fr); gap: 0.7rem; padding: 0.5rem 0.1rem; }
   .ndh-row__thumb { width: 40px; height: 40px; }
   .ndh-row__summary { font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ndh-row__main { grid-template-columns: 1fr; grid-template-areas: "title" "summary" "badges"; }
-  .ndh-row__meta { grid-column: 2; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+  .ndh-row__badges { flex-wrap: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .ndh-badge { flex: none; }
+  .ndh-row__meta { grid-column: 2; min-width: 0; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
   .ndh-row__tools { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
 }
