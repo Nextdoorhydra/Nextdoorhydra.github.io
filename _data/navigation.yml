@@ -1,0 +1,7 @@
+main:
+  - title: "프로젝트"
+    url: /projects/
+  - title: "아트워크"
+    url: /artworks/
+  - title: "이력서 PDF"
+    url: /assets/pdf/resume.pdf

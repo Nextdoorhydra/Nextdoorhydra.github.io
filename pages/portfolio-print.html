@@ -1,0 +1,41 @@
+---
+title: "포트폴리오"
+permalink: /portfolio/print/
+layout: print
+---
+{%- assign s = site.data.strings[site.locale] -%}
+<header class="pr-head">
+  <div>
+    <h1>{{ site.author.name }} — {{ page.title }}</h1>
+    <p class="pr-tagline">{{ site.author.bio }}</p>
+    <p class="pr-contact">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> ·
+      <a href="{{ site.url }}">{{ site.url | remove: "https://" }}</a>
+    </p>
+  </div>
+  <div id="qr" class="pr-qr" data-url="{{ site.url }}"></div>
+</header>
+
+{%- for slug in site.data.pdf.default.projects %}
+{%- assign p = site.projects | where: "slug", slug | first %}
+{%- if p.visibility == "public" or p.visibility == "redacted" %}
+<article class="pr-project{% unless forloop.first %} page-break{% endunless %}">
+  <h2>{{ p.title }}</h2>
+  <p class="pr-meta">
+    {% include ndh/period.html p=p %}{% if p.org %} · {{ p.org }}{% endif %}{% if p.team_size %} · {{ p.team_size }}{{ s.people_suffix }}{% endif %}<br>
+    <span class="pr-role">{{ s.role }}: {{ p.role | join: " · " }}</span>
+    {%- if p.contribution %}<br>{{ s.contribution }}: {{ p.contribution }}{% endif %}
+    {%- if p.tools.size > 0 %}<br>{{ s.tools }}: {{ p.tools | join: " · " }}{% endif %}
+    <br>{{ s.repository }}: {% if p.repo %}<a href="{{ p.repo }}">{{ p.repo | remove: "https://" }}</a>{% else %}{{ s.private_repo }}{% endif %}
+  </p>
+  {%- if p.cover %}<img class="pr-cover" src="{{ p.cover | relative_url }}" alt="{{ p.title }}">{% endif %}
+  <div class="pr-body">{{ p.content }}</div>
+  {%- if p.sprite_gallery %}
+  {%- assign sg = site.data[p.sprite_gallery] %}
+  {%- for g in sg.groups %}{% if g.id == "portrait" %}
+  <div class="pr-strip">{% for it in g.items %}<img src="{{ it.src | relative_url }}" alt="{{ it.name }}">{% endfor %}</div>
+  {%- endif %}{% endfor %}
+  {%- endif %}
+</article>
+{%- endif %}
+{%- endfor %}

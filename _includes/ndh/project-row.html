@@ -1,0 +1,24 @@
+{%- assign p = include.p -%}
+{%- assign s = site.data.strings[site.locale] -%}
+<li class="ndh-row">
+  <a class="ndh-row__link" href="{{ p.url | relative_url }}">
+    <span class="ndh-row__thumb" aria-hidden="true">
+      {%- if p.cover -%}
+      <img src="{{ p.cover | relative_url }}" alt="" loading="lazy">
+      {%- else -%}
+      <span class="ndh-row__initial">{{ p.title | slice: 0, 1 }}</span>
+      {%- endif -%}
+    </span>
+    <span class="ndh-row__main">
+      <span class="ndh-row__title">{{ p.title }}</span>
+      <span class="ndh-row__summary">{{ p.summary }}</span>
+      <span class="ndh-row__badges">
+        {%- for r in p.role -%}<span class="ndh-badge">{{ r }}</span>{%- endfor -%}
+      </span>
+    </span>
+    <span class="ndh-row__meta">
+      <span class="ndh-row__period">{% include ndh/period.html p=p %}</span>
+      <span class="ndh-row__tools">{{ p.tools | join: " · " }}</span>
+    </span>
+  </a>
+</li>

@@ -1,0 +1,22 @@
+---
+title: "아트워크"
+permalink: /artworks/
+layout: default
+---
+{%- assign s = site.data.strings[site.locale] -%}
+{%- assign artworks = site.artworks | where_exp: "a", "a.visibility == 'public' or a.visibility == 'redacted'" | sort: "order" -%}
+<div id="main" role="main" class="ndh-page">
+  <h1 class="ndh-project__title">{{ page.title }}</h1>
+  {%- if artworks.size > 0 %}
+  <div class="ndh-grid">
+    {%- for a in artworks %}
+    <a class="ndh-grid__item" href="{{ a.url | relative_url }}">
+      <img src="{{ a.images[0].path | relative_url }}" alt="{{ a.images[0].alt | default: a.title }}" loading="lazy">
+      <span>{{ a.title }}</span>
+    </a>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="ndh-muted">{{ s.artworks_empty }}</p>
+  {%- endif %}
+</div>

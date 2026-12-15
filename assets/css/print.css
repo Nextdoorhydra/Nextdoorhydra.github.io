@@ -1,34 +1,75 @@
-/* Print / PDF stylesheet (skeleton, polished in P4).
-   Fonts: P1 relies on system CJK fonts (CI installs fonts-noto-cjk);
-   P4 switches to self-hosted Pretendard. */
+/* Print / PDF stylesheet. Font is self-hosted so CI (Linux) renders Korean identically. */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: block;
+  src: url("../fonts/PretendardVariable.woff2") format("woff2-variations");
+}
+
 @page {
   size: A4;
-  margin: 16mm 14mm;
+  margin: 15mm 14mm 14mm;
 }
 
 :root {
-  --text: #1a1a1a;
-  --muted: #555;
-  --accent: #2557d6;
+  --text: #16181d;
+  --muted: #5b6270;
+  --line: #e3e6eb;
+  --accent: #2f5bd3;
 }
 
-html { font-size: 10.5pt; }
+html { font-size: 10pt; }
 
 body.print-doc {
   margin: 0;
   color: var(--text);
-  font-family: "Pretendard", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  line-height: 1.5;
+  font-family: "Pretendard Variable", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  line-height: 1.55;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
-
-h1 { font-size: 20pt; margin: 0 0 4pt; }
-h2 { font-size: 13pt; margin: 14pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 2pt; }
 
 a { color: var(--accent); text-decoration: none; }
 
+h1 { font-size: 22pt; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 2pt; }
+h2 {
+  font-size: 12.5pt; font-weight: 700; margin: 16pt 0 6pt;
+  padding-bottom: 3pt; border-bottom: 1.5pt solid var(--text);
+}
+
+.pr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; }
+.pr-tagline { margin: 2pt 0 4pt; font-size: 11pt; color: var(--muted); }
+.pr-contact { margin: 0; font-size: 9.5pt; }
+.pr-qr { width: 22mm; height: 22mm; flex: none; }
+.pr-qr svg { width: 100%; height: 100%; }
+
+.pr-table { width: 100%; border-collapse: collapse; }
+.pr-table td { vertical-align: top; padding: 6pt 0; border-bottom: 0.75pt solid var(--line); }
+.pr-table tr { break-inside: avoid; }
+.pr-when { width: 34mm; padding-right: 10pt !important; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pr-role { color: var(--accent); font-weight: 600; }
+.pr-muted { color: var(--muted); }
+
+.pr-skills { display: grid; grid-template-columns: 18mm 1fr; gap: 3pt 8pt; margin: 0; }
+.pr-skills dt { font-weight: 700; }
+.pr-skills dd { margin: 0; }
+
+.pr-project h2 { font-size: 15pt; border-bottom-width: 1pt; }
+.pr-meta { color: var(--muted); font-size: 9.5pt; margin: 0 0 8pt; }
+.pr-cover { width: 100%; max-height: 90mm; object-fit: cover; border-radius: 4pt; margin-bottom: 8pt; }
+.pr-body h2 { font-size: 11pt; border: 0; margin: 10pt 0 3pt; }
+.pr-body p, .pr-body ul { margin: 0 0 6pt; }
+
+.pr-strip { display: flex; flex-wrap: wrap; gap: 3mm; align-items: flex-end; margin-top: 6pt; }
+.pr-strip img { height: 18mm; width: auto; image-rendering: pixelated; }
+
 .page-break { break-before: page; }
-section, article { break-inside: avoid; }
 
 @media screen {
-  body.print-doc main { max-width: 210mm; margin: 24px auto; padding: 0 16px; }
+  body.print-doc { background: #f2f3f5; }
+  body.print-doc main {
+    max-width: 210mm; margin: 24px auto; padding: 15mm 14mm;
+    background: #fff; box-shadow: 0 2px 14px rgba(0,0,0,.08);
+  }
 }

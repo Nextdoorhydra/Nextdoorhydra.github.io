@@ -58,6 +58,17 @@ jobs:
       - name: Build PDFs
         run: node tools/ci/build-pdf.mjs _site
 
+      - name: Above-the-fold check (1366x768, 390x844)
+        run: node tools/ci/check-fold.mjs _site
+
+      - name: Upload fold screenshots
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: fold-shots
+          path: fold-shots/
+          if-no-files-found: ignore
+
       - name: PDF checks
         run: |
           check() {
